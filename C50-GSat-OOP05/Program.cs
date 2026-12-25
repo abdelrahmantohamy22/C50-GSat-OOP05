@@ -1,11 +1,15 @@
 ﻿using System.ComponentModel;
+using System.ComponentModel.Design;
 using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Net;
 using System.Numerics;
+using System.Reflection;
 using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
+using System.Timers;
 using System.Xml.Linq;
+using static System.Net.WebRequestMethods;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace C50_GSat_OOP05
@@ -48,6 +52,7 @@ namespace C50_GSat_OOP05
             //first static member is accessed or the first instance is created(exact timing is deferred / implementation - defined, not guaranteed at program startup).
             // D)Astatic class is a type that can contain only static members and cannot be inherited or extended.
             #endregion
+
             #region Question 4 
             //A)An extension method(in C#) 
             //lets you add new methods to an existing type—such as a built -in class, sealed class, struct, interface, or third-party library—without modifying its source code, recompiling it, or creating a derived subclass.At compile time, the compiler rewrites calls like obj.FormatLabel() into a static call on the declaring helper class.
@@ -57,6 +62,19 @@ namespace C50_GSat_OOP05
             //inside a non-generic static class (top-level or non-nested; in modern C#, C# 14 also introduced extension blocks alongside classic this-parameter extension methods, though the classic static class + this parameter remains the standard answer for this question).
             //D)No.An extension method is external to the target type, 
             // so it can only access members visible at the call site—specifically public members(and internal members if it lives in the same assembly or a friend assembly via InternalsVisibleTo). Private and protected members remain inaccessible.
+            #endregion
+            #region Question 5
+            // A)Apartial class
+            //(in C#, declared with the partial keyword) splits a single class definition across two or more source files or declarations. At compile time, the compiler merges all parts into one single class type in the compiled assembly.
+            // B)Code generation isolation:
+            //Keep auto-generated code(such as UI designers, EF Core scaffolds, or source generators) separate from hand - written business logic so regenerating files does not overwrite custom edits.
+            // C)Apartial method is a
+            //method declared in one part
+            //of a partial class or struct whose implementation may optionally be provided in another part.It allows a class author to define extension / hook points at compile time without requiring every consumer to implement them.
+            //Void / no -return partial methods(classic pattern) :
+            // The compiler removes both the declaration and every call site to it during compilation, so there is zero runtime overhead.
+            //D)Non - void / accessibility - modified partial methods(modern C#): 
+            //If a partial method has an explicit access modifier (like public or private) or a non-void return type, omitting its implementation causes a compile-time error(CS8795 / missing implementation).
             #endregion
         }
     }
