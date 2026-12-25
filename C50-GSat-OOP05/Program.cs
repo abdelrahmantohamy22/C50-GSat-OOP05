@@ -2,6 +2,7 @@
 using System.Diagnostics.Metrics;
 using System.Drawing;
 using System.Net;
+using System.Numerics;
 using System.Reflection.Metadata;
 using System.Runtime.InteropServices;
 using System.Xml.Linq;
@@ -36,6 +37,7 @@ namespace C50_GSat_OOP05
             //E) Drafting or editing an order / invoice snapshot(e.g., an
             //Order containing a mutable ShippingAddress or LineItems list): if you make a shallow copy to preview or revise a quote and mutate the address or item quantities, a shallow copy would silently corrupt the original saved order; a deep copy keeps both records isolated.
             #endregion
+
             #region Question 3
             //A)A static field belongs to the type (class) itself, not to any single object.
             //There is only one shared copy in memory for the entire program lifetime, regardless of how many instances are created.
@@ -45,6 +47,16 @@ namespace C50_GSat_OOP05
             //It is executed at most once automatically by the runtime before the
             //first static member is accessed or the first instance is created(exact timing is deferred / implementation - defined, not guaranteed at program startup).
             // D)Astatic class is a type that can contain only static members and cannot be inherited or extended.
+            #endregion
+            #region Question 4 
+            //A)An extension method(in C#) 
+            //lets you add new methods to an existing type—such as a built -in class, sealed class, struct, interface, or third-party library—without modifying its source code, recompiling it, or creating a derived subclass.At compile time, the compiler rewrites calls like obj.FormatLabel() into a static call on the declaring helper class.
+            // b)The this keyword must precede the first parameter. 
+            //It specifies the type being extended and tells the compiler to allow instance - style dot syntax on values of that type.
+            //C)It must be declared as a public static method
+            //inside a non-generic static class (top-level or non-nested; in modern C#, C# 14 also introduced extension blocks alongside classic this-parameter extension methods, though the classic static class + this parameter remains the standard answer for this question).
+            //D)No.An extension method is external to the target type, 
+            // so it can only access members visible at the call site—specifically public members(and internal members if it lives in the same assembly or a friend assembly via InternalsVisibleTo). Private and protected members remain inaccessible.
             #endregion
         }
     }
