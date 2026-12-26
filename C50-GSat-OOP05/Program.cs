@@ -1,16 +1,6 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.Design;
-using System.Diagnostics.Metrics;
-using System.Drawing;
-using System.Net;
-using System.Numerics;
-using System.Reflection;
-using System.Reflection.Metadata;
-using System.Runtime.InteropServices;
-using System.Timers;
-using System.Xml.Linq;
-using static System.Net.WebRequestMethods;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿
+
+
 
 namespace C50_GSat_OOP05
 {
@@ -63,6 +53,7 @@ namespace C50_GSat_OOP05
             //D)No.An extension method is external to the target type, 
             // so it can only access members visible at the call site—specifically public members(and internal members if it lives in the same assembly or a friend assembly via InternalsVisibleTo). Private and protected members remain inaccessible.
             #endregion
+
             #region Question 5
             // A)Apartial class
             //(in C#, declared with the partial keyword) splits a single class definition across two or more source files or declarations. At compile time, the compiler merges all parts into one single class type in the compiled assembly.
@@ -76,6 +67,74 @@ namespace C50_GSat_OOP05
             //D)Non - void / accessibility - modified partial methods(modern C#): 
             //If a partial method has an explicit access modifier (like public or private) or a non-void return type, omitting its implementation causes a compile-time error(CS8795 / missing implementation).
             #endregion
+
+
+            DeliveryUtilities.PrintSystemTitle();
+            DeliveryUtilities.PrintSeparator();
+            Shipment shipment1 = new Shipment(
+        "SH001", "Laptop Delivery", 5, 100);
+            shipment1.ShipmentType = "Standard";
+
+            shipment1.DeliveryAddress =
+                new DeliveryAddress("Cairo", "Shoubra", "Egypt");
+            Shipment shipment2 = shipment1;
+            Console.WriteLine("Reference Assignment:");
+            Console.WriteLine(ReferenceEquals(shipment1, shipment2));
+            shipment2.Description = "Changed Description";
+            Console.WriteLine(shipment1.Description);
+            DeliveryUtilities.PrintSeparator();
+            Shipment shipment3 = shipment1.ShallowCopy();
+            Console.WriteLine("Shallow Copy:");
+            Console.WriteLine(ReferenceEquals(shipment1, shipment3));
+            Console.WriteLine(
+       ReferenceEquals(
+           shipment1.DeliveryAddress,
+           shipment3.DeliveryAddress
+       )
+   );
+
+
+            shipment3.DeliveryAddress.City = "Alexandria";
+            Console.WriteLine(shipment1.DeliveryAddress.City);
+            DeliveryUtilities.PrintSeparator();
+            shipment1.DeliveryAddress.City = "Cairo";
+            Shipment shipment4 = shipment1.Deepcopy();
+            Console.WriteLine("Deep Copy:");
+            Console.WriteLine(ReferenceEquals(shipment1, shipment4));
+            Console.WriteLine(
+       ReferenceEquals(
+           shipment1.DeliveryAddress,
+           shipment4.DeliveryAddress
+       )
+   );
+            shipment4.DeliveryAddress.City = "Giza";
+
+            Console.WriteLine(shipment1.DeliveryAddress.City);
+            Console.WriteLine(shipment4.DeliveryAddress.City);
+            DeliveryUtilities.PrintSeparator();
+            shipment1.UpdateTrackingStatus("Out For Delivery");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Shipment Summary:");
+            Console.WriteLine(shipment1.GetSummary());
+            Console.WriteLine("Is Delivered:");
+            Console.WriteLine(shipment1.IsDelivered());
+            shipment1.UpdateTrackingStatus("Delivered");
+            Console.WriteLine(shipment1.IsDelivered());
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine(
+    "Total Shipments Created: " +
+    Shipment.GetTotalShipmentsCreated()
+
+           
+   );
+
+
+
+
+
+
+
+
         }
     }
 }
